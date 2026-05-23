@@ -5,7 +5,7 @@ export default function PhrasesTab() {
   const [selectedCategory, setSelectedCategory] = useState('Greetings')
   const [playingPhrase, setPlayingPhrase] = useState(null)
 
-  const handleSpeak = (e, text, lang) => {
+  const handleSpeak = (e, text) => {
     e.stopPropagation()
     setPlayingPhrase(text)
     setTimeout(() => {
@@ -87,7 +87,7 @@ export default function PhrasesTab() {
             return (
               <div
                 key={index}
-                onClick={(e) => handleSpeak(e, phrase.text, phrase.language)}
+                onClick={(e) => handleSpeak(e, phrase.text)}
                 className="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors group cursor-pointer shadow-sm"
               >
                 <div className="flex flex-col gap-1 pr-4">

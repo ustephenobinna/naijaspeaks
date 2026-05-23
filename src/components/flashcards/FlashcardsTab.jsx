@@ -1,9 +1,9 @@
-import { useState, useEffect } from 'react'
-import { flashcardData, getCards, languageMeta } from '../../data/flashcardData'
+import { useState } from 'react'
+import { getCards, languageMeta } from '../../data/flashcardData'
 
 export default function FlashcardsTab() {
   const [selectedLanguage, setSelectedLanguage] = useState('Yoruba')
-  const [cards, setCards] = useState([])
+  const [cards, setCards] = useState(() => getCards('Yoruba'))
   const [currentIndex, setCurrentIndex] = useState(0)
   const [isFlipped, setIsFlipped] = useState(false)
   const [streak, setStreak] = useState(() => {
@@ -11,13 +11,13 @@ export default function FlashcardsTab() {
   })
   const [knownCount, setKnownCount] = useState(0)
 
-  useEffect(() => {
-    const loadedCards = getCards(selectedLanguage)
-    setCards(loadedCards)
+  const handleLanguageSelect = (lang) => {
+    setSelectedLanguage(lang)
+    setCards(getCards(lang))
     setCurrentIndex(0)
     setIsFlipped(false)
     setKnownCount(0)
-  }, [selectedLanguage])
+  }
 
   const handleCardClick = () => {
     setIsFlipped(!isFlipped)
@@ -123,7 +123,7 @@ export default function FlashcardsTab() {
             return (
               <button
                 key={lang}
-                onClick={() => setSelectedLanguage(lang)}
+                onClick={() => handleLanguageSelect(lang)}
                 className={`flex flex-col items-start p-stack-gap rounded-xl border-2 text-left transition-all active:scale-95 duration-150 cursor-pointer ${
                   isSelected
                     ? 'border-primary bg-surface shadow-sm'

@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react'
-import { translateText, getApiKey, saveApiKey } from '../../services/geminiService'
+import { useState } from 'react'
+import { translateText } from '../../services/geminiService'
 
 export default function TranslatorTab() {
   const [inputText, setInputText] = useState('')
@@ -12,24 +12,12 @@ export default function TranslatorTab() {
   const [isRecording, setIsRecording] = useState(false)
   const [error, setError] = useState(null)
   
-  // Custom API key settings modal state
-  const [showSettings, setShowSettings] = useState(false)
-  const [tempKey, setTempKey] = useState('')
-  const [hasCustomKey, setHasCustomKey] = useState(false)
+
 
   // Translation history list
-  const [history, setHistory] = useState([])
-
-  useEffect(() => {
-    // Check if custom key is saved in localStorage
-    const saved = localStorage.getItem('naijaspeak_gemini_api_key')
-    setHasCustomKey(!!saved)
-    if (saved) setTempKey(saved)
-
-    // Load recent translation history
-    const cachedHistory = JSON.parse(localStorage.getItem('naijaspeak_history') || '[]')
-    setHistory(cachedHistory)
-  }, [])
+  const [history, setHistory] = useState(() => {
+    return JSON.parse(localStorage.getItem('naijaspeak_history') || '[]')
+  })
 
   const handleTranslate = async () => {
     if (!inputText.trim()) return
@@ -136,27 +124,11 @@ export default function TranslatorTab() {
     localStorage.removeItem('naijaspeak_history')
   }
 
-  const handleSaveApiKey = () => {
-    saveApiKey(tempKey.trim())
-    setHasCustomKey(!!tempKey.trim())
-    setShowSettings(false)
-  }
+
 
   return (
     <div className="px-container-padding max-w-md mx-auto mt-6">
-      {/* Top Banner for Custom API Key Config */}
-      <div className="flex justify-between items-center bg-surface-container border border-outline-variant p-3 rounded-xl mb-4 shadow-sm">
-        <span className="text-label-sm text-on-surface-variant flex items-center gap-1">
-          <span className="material-symbols-outlined text-primary text-lg">vpn_key</span>
-          {hasCustomKey ? 'Using your custom Gemini API key' : 'Using default Google App Studio key'}
-        </span>
-        <button
-          onClick={() => setShowSettings(true)}
-          className="text-primary text-label-sm font-semibold hover:underline cursor-pointer"
-        >
-          Manage Key
-        </button>
-      </div>
+
 
       {/* Main Interface */}
       <section className="flex flex-col gap-4">
@@ -331,38 +303,7 @@ export default function TranslatorTab() {
         </div>
       </section>
 
-      {/* Settings Modal */}
-      {showSettings && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fade-in">
-          <div className="bg-surface border border-outline-variant p-6 rounded-2xl max-w-sm w-full shadow-2xl">
-            <h3 className="text-headline-md text-primary font-bold mb-2">Gemini API Settings</h3>
-            <p className="text-label-md text-on-surface-variant mb-4">
-              Enter your Gemini API key to customize translation intelligence.
-            </p>
-            <input
-              type="password"
-              placeholder="AIzaSy..."
-              value={tempKey}
-              onChange={(e) => setTempKey(e.target.value)}
-              className="w-full p-3 bg-surface-container border border-outline-variant rounded-xl text-body-md outline-none focus:border-primary mb-4"
-            />
-            <div className="flex gap-2 justify-end">
-              <button
-                onClick={() => setShowSettings(false)}
-                className="px-4 py-2 border border-outline text-on-surface rounded-xl text-label-md hover:bg-surface-container font-medium cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveApiKey}
-                className="px-4 py-2 bg-primary text-on-primary rounded-xl text-label-md hover:bg-primary-container font-semibold cursor-pointer shadow-sm"
-              >
-                Save Key
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+
     </div>
   )
 }

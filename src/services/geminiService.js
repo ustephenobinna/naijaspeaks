@@ -1,17 +1,9 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const DEFAULT_API_KEY = "AIzaSyDpBOMBG1Llf1k0A6XcWC0QucaZjOjXGnk";
+const API_KEY = "AIzaSyDu5TuAq4lnf9SxSyxGg8Th8bQlqEgl3gw";
 
 export function getApiKey() {
-  return localStorage.getItem("naijaspeak_gemini_api_key") || DEFAULT_API_KEY;
-}
-
-export function saveApiKey(key) {
-  if (key) {
-    localStorage.setItem("naijaspeak_gemini_api_key", key);
-  } else {
-    localStorage.removeItem("naijaspeak_gemini_api_key");
-  }
+  return API_KEY;
 }
 
 export async function translateText(text, targetLanguage, sourceLanguage = "English") {
@@ -50,6 +42,6 @@ Return ONLY a valid JSON object in the following format:
     return JSON.parse(cleanText);
   } catch (error) {
     console.error("Gemini Translation Error:", error);
-    throw new Error(error.message || "Failed to fetch translation from Gemini.");
+    throw new Error(error.message || "Failed to fetch translation from Gemini.", { cause: error });
   }
 }
