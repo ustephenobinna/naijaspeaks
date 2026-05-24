@@ -9,7 +9,6 @@ export default function TranslatorTab() {
   const [sourceLang, setSourceLang] = useState('English')
   const [targetLang, setTargetLang] = useState('Yoruba')
   const [isLoading, setIsLoading] = useState(false)
-  const [isRecording, setIsRecording] = useState(false)
   const [error, setError] = useState(null)
   
 
@@ -66,52 +65,7 @@ export default function TranslatorTab() {
     setError(null)
   }
 
-  const handleRecording = () => {
-    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition
-      const recognition = new SpeechRecognition()
-      recognition.continuous = false
-      recognition.interimResults = false
-      recognition.lang = sourceLang === 'English' ? 'en-US' : 'en-NG'
 
-      if (isRecording) {
-        setIsRecording(false)
-        return
-      }
-
-      setIsRecording(true)
-      recognition.start()
-
-      recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript
-        setInputText(transcript)
-        setIsRecording(false)
-      }
-
-      recognition.onerror = () => {
-        setIsRecording(false)
-      }
-
-      recognition.onend = () => {
-        setIsRecording(false)
-      }
-    } else {
-      // Simulation for fallback if browser lacks support
-      setIsRecording(true)
-      setTimeout(() => {
-        setIsRecording(false)
-        setInputText('Hello, how is everything today?')
-      }, 2000)
-    }
-  }
-
-  const handleSpeak = (text) => {
-    if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = targetLang === 'English' ? 'en-US' : 'en-NG'
-      window.speechSynthesis.speak(utterance)
-    }
-  }
 
   const handleCopy = () => {
     if (outputText) {
@@ -148,18 +102,6 @@ export default function TranslatorTab() {
             className="w-full bg-transparent border-none outline-none focus:ring-0 text-body-lg resize-none min-h-[100px] placeholder-outline-variant"
             placeholder="Type text to translate..."
           ></textarea>
-          <div className="flex justify-end gap-2 mt-2">
-            <button
-              onClick={handleRecording}
-              className={`p-2 rounded-full transition-all duration-200 cursor-pointer ${
-                isRecording
-                  ? 'bg-error/10 text-error animate-pulse-ring'
-                  : 'text-primary hover:bg-surface-container-low'
-              }`}
-            >
-              <span className="material-symbols-outlined">mic</span>
-            </button>
-          </div>
         </div>
 
         {/* Language Swap Button */}
@@ -226,15 +168,6 @@ export default function TranslatorTab() {
                 <span className="material-symbols-outlined">content_copy</span>
               </button>
             </div>
-            <button
-              onClick={() => handleSpeak(outputText)}
-              disabled={!outputText}
-              className={`text-primary hover:bg-surface-container-low p-2 rounded-full transition-colors cursor-pointer ${
-                !outputText && 'opacity-40 cursor-not-allowed'
-              }`}
-            >
-              <span className="material-symbols-outlined">volume_up</span>
-            </button>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
-const API_KEY = "AIzaSyDu5TuAq4lnf9SxSyxGg8Th8bQlqEgl3gw";
+const API_KEY = import.meta.env.VITE_GEMINI_API_KEY || "";
 
 export function getApiKey() {
   return API_KEY;
@@ -9,11 +9,11 @@ export function getApiKey() {
 export async function translateText(text, targetLanguage, sourceLanguage = "English") {
   const apiKey = getApiKey();
   if (!apiKey) {
-    throw new Error("API Key is missing. Please provide a Google Gemini API Key.");
+    throw new Error("API Key is missing. Please provide a Google Gemini API Key in your .env file.");
   }
 
   const genAI = new GoogleGenerativeAI(apiKey);
-  // Using gemini-2.5-flash as it's the latest and extremely fast
+  // Using gemini-2.5-flash as it's verified and fast
   const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
   const prompt = `You are NaijaSpeak AI, a helpful linguistic translator specializing in Nigerian languages: Yoruba, Igbo, Hausa, and Nigerian Pidgin.

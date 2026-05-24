@@ -44,27 +44,6 @@ export default function FlashcardsTab() {
 
   const currentCard = cards[currentIndex]
 
-  // Native speech synthesis fallback or simulated audio feedback
-  const handleSpeak = (e, text, lang) => {
-    e.stopPropagation()
-    const button = e.currentTarget
-    button.classList.add('bg-primary', 'text-white')
-    setTimeout(() => {
-      button.classList.remove('bg-primary', 'text-white')
-    }, 600)
-
-    if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(text)
-      // Choose appropriate voices based on language tag if available
-      if (lang === 'Yoruba' || lang === 'Igbo' || lang === 'Hausa') {
-        utterance.lang = 'en-NG' // Nigeria English / voice accent fallback
-      } else {
-        utterance.lang = 'en-US'
-      }
-      window.speechSynthesis.speak(utterance)
-    }
-  }
-
   const progressPercentage = cards.length > 0 ? ((currentIndex + 1) / cards.length) * 100 : 0
 
   return (
@@ -179,14 +158,6 @@ export default function FlashcardsTab() {
                     "{currentCard.example}"
                   </p>
                 )}
-
-                <button
-                  onClick={(e) => handleSpeak(e, currentCard.translation, selectedLanguage)}
-                  className="mt-auto bg-surface-container-lowest text-primary px-8 py-3 rounded-full text-label-md flex items-center gap-2 active:scale-95 transition-all shadow-sm"
-                >
-                  <span className="material-symbols-outlined">volume_up</span>
-                  Listen
-                </button>
               </div>
             </div>
           </div>

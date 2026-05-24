@@ -3,21 +3,6 @@ import { phrasesData, categoriesMeta } from '../../data/phrasesData'
 
 export default function PhrasesTab() {
   const [selectedCategory, setSelectedCategory] = useState('Greetings')
-  const [playingPhrase, setPlayingPhrase] = useState(null)
-
-  const handleSpeak = (e, text) => {
-    e.stopPropagation()
-    setPlayingPhrase(text)
-    setTimeout(() => {
-      setPlayingPhrase(null)
-    }, 800)
-
-    if ('speechSynthesis' in window) {
-      const utterance = new SpeechSynthesisUtterance(text)
-      utterance.lang = 'en-NG'
-      window.speechSynthesis.speak(utterance)
-    }
-  }
 
   const activePhrases = phrasesData[selectedCategory] || []
 
@@ -83,12 +68,10 @@ export default function PhrasesTab() {
 
         <div className="space-y-3" id="phrase-list">
           {activePhrases.map((phrase, index) => {
-            const isPlaying = playingPhrase === phrase.text
             return (
               <div
                 key={index}
-                onClick={(e) => handleSpeak(e, phrase.text)}
-                className="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors group cursor-pointer shadow-sm"
+                className="flex items-center justify-between p-4 bg-white border border-outline-variant rounded-xl hover:bg-surface-container-low transition-colors group shadow-sm"
               >
                 <div className="flex flex-col gap-1 pr-4">
                   <span className="text-headline-sm text-on-surface font-semibold">{phrase.text}</span>
@@ -99,20 +82,6 @@ export default function PhrasesTab() {
                     </span>
                   </div>
                 </div>
-                <button
-                  className={`w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-full transition-all duration-300 ${
-                    isPlaying
-                      ? 'bg-primary text-on-primary scale-90'
-                      : 'bg-secondary-container text-primary hover:bg-primary/10'
-                  }`}
-                >
-                  <span
-                    className="material-symbols-outlined"
-                    style={{ fontVariationSettings: isPlaying ? "'FILL' 1" : "'FILL' 0" }}
-                  >
-                    volume_up
-                  </span>
-                </button>
               </div>
             )
           })}
