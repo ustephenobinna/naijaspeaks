@@ -1,6 +1,6 @@
 # NaijaSpeaks
 
-A modern Nigerian language learning app specializing in Yoruba, Igbo, Hausa, and Nigerian Pidgin.
+A modern Nigerian language learning app specializing in Yoruba, Igbo, and Hausa.
 
 ## Features
 - **Flashcards**: Interactive study tools with daily streaks for vocabulary building.

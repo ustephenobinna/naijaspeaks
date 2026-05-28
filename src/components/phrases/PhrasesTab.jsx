@@ -13,7 +13,7 @@ export default function PhrasesTab() {
         <div className="flex flex-col gap-1">
           <h2 className="text-headline-md text-on-surface">Common Phrases</h2>
           <p className="text-body-md text-on-surface-variant">
-            Master everyday expressions in Nigerian Pidgin and major local languages.
+            Master everyday expressions in major local Nigerian languages.
           </p>
         </div>
       </section>

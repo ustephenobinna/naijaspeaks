@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'NaijaSpeaks - Learn Nigerian Languages',
         short_name: 'NaijaSpeaks',
-        description: 'Learn Yoruba, Igbo, Hausa & Pidgin with AI-powered translation and flashcards',
+        description: 'Learn Yoruba, Igbo, and Hausa with AI-powered translation and flashcards',
         theme_color: '#006b3f',
         background_color: '#fcf9f8',
         display: 'standalone',
