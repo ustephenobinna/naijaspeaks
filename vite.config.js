@@ -11,8 +11,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'NaijaSpeak - Learn Nigerian Languages',
-        short_name: 'NaijaSpeak',
+        name: 'NaijaSpeaks - Learn Nigerian Languages',
+        short_name: 'NaijaSpeaks',
         description: 'Learn Yoruba, Igbo, Hausa & Pidgin with AI-powered translation and flashcards',
         theme_color: '#006b3f',
         background_color: '#fcf9f8',

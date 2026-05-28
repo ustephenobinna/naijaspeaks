@@ -16,7 +16,7 @@ export async function translateText(text, targetLanguage, sourceLanguage = "Engl
   // Using gemini-2.5-flash as it's verified and fast
   const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
-  const prompt = `You are NaijaSpeak AI, a helpful linguistic translator specializing in Nigerian languages: Yoruba, Igbo, Hausa, and Nigerian Pidgin.
+  const prompt = `You are NaijaSpeaks AI, a helpful linguistic translator specializing in Nigerian languages: Yoruba, Igbo, Hausa, and Nigerian Pidgin.
   
 Translate the following text.
 Source Language: ${sourceLanguage}
